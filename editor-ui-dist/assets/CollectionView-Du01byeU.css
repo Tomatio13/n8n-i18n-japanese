@@ -1,0 +1,46 @@
+._view_ki4lg_1 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+._topBar_ki4lg_9 {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing--xs) var(--spacing--md);
+  background-color: var(--background--surface);
+  border-bottom: var(--border);
+  flex-shrink: 0;
+  min-height: var(--height--4xl);
+}
+._topBar_ki4lg_9 .n8n-breadcrumbs > ul > li:first-child {
+  display: none;
+}
+._body_ki4lg_22 {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--spacing--xl) var(--spacing--md);
+}
+._column_ki4lg_29 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+  width: 100%;
+  max-width: 50rem;
+  margin-inline: auto;
+}
+._heading_ki4lg_38 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._filePill_ki4lg_44 {
+  max-width: 100%;
+}
+._pills_ki4lg_48 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing--3xs);
+}
