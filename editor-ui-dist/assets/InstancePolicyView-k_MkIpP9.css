@@ -1,0 +1,126 @@
+/* Focus State
+ -------------------------- */
+._table_1bug0_3 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._controls_1bug0_9 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+}
+._search_1bug0_15 {
+  /* No width token fits; this matches the search box of the design. */
+  width: 292px;
+  flex-shrink: 0;
+}
+._filter_1bug0_21 {
+  /* No width token fits; this matches the filter of the design. */
+  width: 232px;
+  margin-inline-start: auto;
+}
+._row_1bug0_27 {
+  cursor: pointer;
+}
+._name_1bug0_31,
+._readOnly_1bug0_32 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._name_1bug0_31 {
+  /* The cell clips a wider button, and the focus ring with it, so a long name truncates instead. */
+  max-width: 100%;
+  padding: var(--spacing--5xs);
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+._name_1bug0_31:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  /* The table cell clips what lies outside the button, so the ring sits inside the padding. */
+  outline-offset: calc(-1 * var(--focus--border-width));
+}
+._nameIcon_1bug0_55 {
+  flex-shrink: 0;
+}
+._nameText_1bug0_59 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+._footer_1bug0_65 {
+  display: flex;
+  justify-content: flex-end;
+}._select_ojlnv_1 {
+  width: 9.5rem;
+  flex-shrink: 0;
+}
+._option_ojlnv_6 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+}._section_118s4_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+._list_118s4_7 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--radius--lg);
+}
+._item_118s4_15 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--xs) var(--spacing--sm);
+}
+._item_118s4_15 + ._item_118s4_15 {
+  border-top: var(--border);
+}
+._name_118s4_25 {
+  flex: 1;
+  min-width: 0;
+}
+._more_118s4_30 {
+  align-self: flex-start;
+}._body_143uo_1 {
+  gap: var(--spacing--sm);
+}._body_143uo_1 {
+  gap: var(--spacing--sm);
+}._content_sjnuw_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._usage_sjnuw_7 {
+  margin: 0;
+  padding-inline-start: var(--spacing--md);
+  list-style: disc;
+}/* Doubled to win over the layout's own rules: the policy table needs the full page width, and the
+   design keeps the tabs close to the header. */
+._layout_1oe0q_3._layout_1oe0q_3 {
+  --settings-content--max-width: none;
+}
+._layout_1oe0q_3._layout_1oe0q_3 header + * {
+  margin-block-start: var(--spacing--lg);
+}
+._layout_1oe0q_3 {
+  /* The settings shell already pads the page top, so collapse the layout's own inset. */
+  padding-top: 0;
+  /* Pin the back link to the top-left of the settings area (the shell's content container is
+     position: relative), apart from the centered column. */
+}
+._layout_1oe0q_3 > div:first-child {
+  position: absolute;
+  top: var(--spacing--lg);
+  left: var(--spacing--lg);
+  width: auto;
+}
