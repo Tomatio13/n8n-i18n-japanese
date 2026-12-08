@@ -1,0 +1,17 @@
+import { Tp as injectWorkflowExecutionStateStore } from "./app-BHo1BH9q.js";
+import { Md as computed, qd as init_runtime_core_esm_bundler } from "./vendor-BW7FdCp6.js";
+// src/features/execution/executions/composables/useExecutionData.ts
+init_runtime_core_esm_bundler();
+function useExecutionData({ node }) {
+	const workflowExecutionStateStore = injectWorkflowExecutionStateStore();
+	const workflowExecution = computed(() => workflowExecutionStateStore.value.activeExecution);
+	const workflowRunData = computed(() => workflowExecutionStateStore.value.activeExecutionRunData);
+	const nodeRunData = computed(() => node.value ? workflowRunData.value?.[node.value.name] ?? null : null);
+	return {
+		workflowExecution,
+		workflowRunData,
+		nodeRunData,
+		hasNodeRun: computed(() => nodeRunData.value !== null)
+	};
+}
+export { useExecutionData as t };
