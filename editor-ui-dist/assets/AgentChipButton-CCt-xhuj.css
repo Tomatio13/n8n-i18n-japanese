@@ -1,0 +1,133 @@
+/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._chip_13jg1_7 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  height: var(--height--md);
+  padding: var(--spacing--xs);
+  border: var(--border);
+  border-radius: var(--radius--full);
+  background: light-dark(var(--background--surface), var(--background--subtle));
+  box-shadow: var(--shadow--xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+._chip_13jg1_7:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  border-color: var(--focus--border-color);
+}
+._default_13jg1_25:not(:disabled):not(._deactivated_13jg1_25):hover {
+  background-color: var(--background--hover);
+}
+._chip_13jg1_7:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+._invalid_13jg1_34 {
+  border-color: var(--canvas-node--border-color--error, var(--color--danger));
+}
+._deactivated_13jg1_25 {
+  opacity: 0.5;
+}
+._lock_13jg1_42 {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+._lockIcon_13jg1_48 {
+  color: var(--color--text--tint-1);
+}
+._restricted_13jg1_52 ._iconWrapper_13jg1_52,
+._restricted_13jg1_52 ._text_13jg1_53 {
+  opacity: 0.45;
+}
+._warning_13jg1_57 {
+  border-color: var(--color--warning);
+}
+._alertIcon_13jg1_61 {
+  display: block;
+  flex-shrink: 0;
+}
+._warningIcon_13jg1_66 {
+  color: var(--color--warning);
+}
+._errorIcon_13jg1_70 {
+  color: var(--color--danger);
+}
+._nonClickable_13jg1_74 {
+  pointer-events: none;
+}
+._suggestion_13jg1_78 {
+  gap: var(--spacing--4xs);
+  height: auto;
+  padding: var(--spacing--3xs) var(--spacing--xs);
+  color: var(--text-color--subtle);
+  font-family: var(--font-family);
+  font-size: var(--font-size--2xs);
+  line-height: var(--line-height--sm);
+  animation: _suggestionSlideIn_13jg1_1 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+._suggestion_13jg1_78:not(:disabled):hover,
+._suggestion_13jg1_78:not(:disabled):focus-visible,
+._suggestion_13jg1_78._active_13jg1_92:not(:disabled) {
+  color: color-mix(in srgb, var(--background--brand) 68%, var(--text-color));
+  border-color: color-mix(in srgb, var(--background--brand) 28%, var(--border-color--subtle));
+  background: color-mix(in srgb, var(--background--brand) 12%, var(--background--hover));
+  box-shadow: var(--shadow--xs);
+  transform: translateY(-1px);
+  outline-color: var(--focus--border-color);
+}
+._suggestion_13jg1_78:not(:disabled):active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+._iconWrapper_13jg1_52 {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+._icon_13jg1_52 {
+  color: var(--text-color--subtler);
+}
+._suggestionIcon_13jg1_116 {
+  opacity: 0.7;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+._suggestion_13jg1_78:not(:disabled):hover ._suggestionIcon_13jg1_116,
+._suggestion_13jg1_78:not(:disabled):focus-visible ._suggestionIcon_13jg1_116,
+._suggestion_13jg1_78._active_13jg1_92:not(:disabled) ._suggestionIcon_13jg1_116 {
+  opacity: 1;
+}
+._text_13jg1_53 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--medium);
+  padding-right: var(--spacing--4xs);
+}
+._suggestion_13jg1_78 ._text_13jg1_53 {
+  color: inherit;
+  font-size: var(--font-size--2xs);
+  font-weight: var(--font-weight--normal);
+  line-height: var(--line-height--sm);
+  padding-right: 0;
+}
+@keyframes _suggestionSlideIn_13jg1_1 {
+from {
+    opacity: 0;
+    transform: translateY(6px);
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
