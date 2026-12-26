@@ -52,16 +52,19 @@ def _ensure_i18n_imports(content: str) -> tuple[str, bool]:
 	if i18n_import_pattern.search(content):
 		content = i18n_import_pattern.sub(replace_import, content, count=1)
 	else:
-		anchor = "import { locale, N8nCommandBar } from '@n8n/design-system';\n"
-		if anchor in content:
-			content = content.replace(
-				anchor,
-				anchor + "import { loadLanguage, setLanguage } from '@n8n/i18n';\n",
-				1,
+		# App.vue no longer imports from @n8n/i18n directly in newer n8n versions
+		# (locale switching moved to app/init/uiCatalog.ts). Insert the import at
+		# the top of <script setup> instead of relying on an unrelated anchor line.
+		script_open = re.search(r"(<script\b[^>]*>\r?\n)", content)
+		if script_open:
+			content = (
+				content[: script_open.end()]
+				+ "import { loadLanguage } from '@n8n/i18n';\n"
+				+ content[script_open.end() :]
 			)
 			changed = True
 		else:
-			raise RuntimeError("Could not find @n8n/i18n import or insertion anchor.")
+			raise RuntimeError("Could not find @n8n/i18n import or script setup block.")
 
 	if "import type { LocaleMessages } from '@n8n/i18n/types';" not in content:
 		content = content.replace(
@@ -90,14 +93,24 @@ def _ensure_watch_call(content: str) -> tuple[str, bool]:
 		return content, False
 
 	pattern = (
-		r"watch\(\s*\n\tdefaultLocale,\s*\n\tasync \(newLocale\) => \{\n"
+		r"(watch\(\s*defaultLocale,\s*)(async\s+)?(\(newLocale\)\s*=>\s*\{)"
+		r"(\r?\n)([ \t]*)"
 	)
 	match = re.search(pattern, content, flags=re.MULTILINE)
 	if not match:
 		raise RuntimeError("Could not find defaultLocale watcher to inject call.")
 
-	insert = match.group(0) + "\t\tawait ensureLocaleLoaded(newLocale);\n"
-	return content[: match.start()] + insert + content[match.end() :], True
+	prefix = match.group(2) or "async "
+	replacement = (
+		match.group(1)
+		+ prefix
+		+ match.group(3)
+		+ match.group(4)
+		+ match.group(5)
+		+ "await ensureLocaleLoaded(newLocale);\n"
+		+ match.group(5)
+	)
+	return content[: match.start()] + replacement + content[match.end() :], True
 
 
 def main() -> int:
